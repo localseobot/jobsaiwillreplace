@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL, SITE_NAME, OG_BASE, absoluteUrl } from "@/lib/site";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -16,28 +17,17 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jobsaiwillreplace.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Jobs AI Will Replace — Free AI Career Risk Assessment",
-    template: "%s — Jobs AI Will Replace",
+    default: "What Jobs Will AI Replace? See 20+ Careers & Check Yours",
+    template: `%s — ${SITE_NAME}`,
   },
   description:
-    "Will AI take your job? Get a free AI risk score in 2 minutes. See which tasks are most exposed and get a personalized plan to future-proof your career.",
-  keywords: [
-    "AI job replacement",
-    "will AI take my job",
-    "AI automation risk",
-    "future of work",
-    "AI career impact",
-    "jobs AI will replace",
-    "AI job displacement",
-    "career risk assessment",
-    "AI replacing jobs",
-    "future proof career",
-  ],
-  authors: [{ name: "Jobs AI Will Replace" }],
-  creator: "Jobs AI Will Replace",
-  publisher: "Jobs AI Will Replace",
+    "What jobs will AI replace? See AI risk scores for 20 careers, then take a free 2-minute assessment to find out if AI will take your job.",
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: absoluteUrl("/about") }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   robots: {
     index: true,
     follow: true,
@@ -49,31 +39,17 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: "https://jobsaiwillreplace.com",
-  },
   openGraph: {
-    title: "Jobs AI Will Replace — Free AI Career Risk Assessment",
+    ...OG_BASE,
+    title: "What Jobs Will AI Replace? See 20+ Careers & Check Yours",
     description:
-      "Will AI take your job? Get a free AI risk score in 2 minutes. See which tasks are most exposed and get a personalized career plan.",
-    type: "website",
-    url: "https://jobsaiwillreplace.com",
-    siteName: "Jobs AI Will Replace",
-    locale: "en_US",
-    images: [
-      {
-        url: "/api/og",
-        width: 1200,
-        height: 630,
-        alt: "Jobs AI Will Replace — Free AI Career Risk Assessment",
-      },
-    ],
+      "See AI risk scores for 20 careers, then take a free 2-minute assessment to find out if AI will take your job.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jobs AI Will Replace — Free AI Career Risk Assessment",
+    title: "What Jobs Will AI Replace? See 20+ Careers & Check Yours",
     description:
-      "Will AI take your job? Get a free risk score in 2 minutes. Personalized career plan included.",
+      "See AI risk scores for 20 careers, then take a free 2-minute assessment to find out if AI will take your job.",
     images: ["/api/og"],
   },
 };
@@ -111,16 +87,20 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "WebSite",
-                  name: "Jobs AI Will Replace",
-                  url: "https://jobsaiwillreplace.com",
+                  "@id": `${SITE_URL}/#website`,
+                  name: SITE_NAME,
+                  url: SITE_URL,
                   description:
-                    "Track which jobs AI is replacing. Get a free AI risk score and a personalized plan to future-proof your career.",
+                    "Which jobs will AI replace? Job-by-job AI risk scores, a free personal AI risk assessment and a plan to future-proof your career.",
+                  publisher: { "@id": `${SITE_URL}/#organization` },
                 },
                 {
                   "@type": "Organization",
-                  name: "Jobs AI Will Replace",
-                  url: "https://jobsaiwillreplace.com",
-                  logo: "https://jobsaiwillreplace.com/logo.png",
+                  "@id": `${SITE_URL}/#organization`,
+                  name: SITE_NAME,
+                  url: SITE_URL,
+                  logo: absoluteUrl("/logo.png"),
+                  email: "hello@jobsaiwillreplace.com",
                 },
               ],
             }),

@@ -2,19 +2,21 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getAllJobs } from "@/lib/jobs";
+import { OG_BASE } from "@/lib/site";
 
 export const metadata = {
-  title: "Will AI Replace Your Job? — Job-by-Job Analysis",
+  title: { absolute: "Will AI Replace Your Job? Job-by-Job AI Risk Scores" },
   description:
     "Which jobs will AI replace? Browse our job-by-job analysis of AI automation risk, with risk scores, timelines, and adaptation strategies for every role.",
   alternates: {
-    canonical: "https://jobsaiwillreplace.com/jobs",
+    canonical: "/jobs",
   },
   openGraph: {
     title: "Will AI Replace Your Job? — Job-by-Job Analysis",
     description:
       "Which jobs will AI replace? Browse our job-by-job analysis of AI automation risk, with risk scores, timelines, and adaptation strategies for every role.",
-    url: "https://jobsaiwillreplace.com/jobs",
+    ...OG_BASE,
+    url: "/jobs",
   },
 };
 
@@ -87,6 +89,14 @@ export default function JobsPage() {
               Job analyses coming soon. Check back shortly.
             </p>
           )}
+
+          <p className="mt-10 text-center text-sm text-brand-gray">
+            Looking for safer ground? See our guide to{" "}
+            <Link href="/ai-proof-jobs" className="text-brand-red hover:underline">
+              AI-proof jobs AI can&apos;t replace
+            </Link>
+            .
+          </p>
 
           <div className="mt-16 text-center">
             <Link href="/survey" className="btn-primary">

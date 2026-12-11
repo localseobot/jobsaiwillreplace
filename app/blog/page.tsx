@@ -2,19 +2,21 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getAllPosts } from "@/lib/blog";
+import { OG_BASE } from "@/lib/site";
 
 export const metadata = {
-  title: "AI Job Displacement Blog — Research, Analysis & Career Strategies",
+  title: { absolute: "AI & Jobs Blog: Research and Career Strategies" },
   description:
     "The latest insights on AI job displacement, career survival strategies, and which industries face the biggest disruption. Stay ahead of the AI revolution.",
   alternates: {
-    canonical: "https://jobsaiwillreplace.com/blog",
+    canonical: "/blog",
   },
   openGraph: {
-    title: "AI Job Displacement Blog — Research, Analysis & Career Strategies",
+    title: "AI & Jobs Blog: Research and Career Strategies",
     description:
       "The latest insights on AI job displacement, career survival strategies, and which industries face the biggest disruption.",
-    url: "https://jobsaiwillreplace.com/blog",
+    ...OG_BASE,
+    url: "/blog",
   },
 };
 

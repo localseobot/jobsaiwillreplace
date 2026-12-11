@@ -4,8 +4,13 @@ import path from "path";
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shorter title for search results (about 60 characters max). */
+  seoTitle?: string;
   description: string;
+  /** ISO date first published. */
   date: string;
+  /** ISO date of the last meaningful content change; defaults to `date`. */
+  updated?: string;
   category: "fear" | "opportunity";
   readTime: string;
   keywords: string[];

@@ -8,6 +8,7 @@ import ReportCard from "@/components/ReportCard";
 import ShareCard from "@/components/ShareCard";
 import DownloadReport from "@/components/DownloadReport";
 import { PaidReport, SurveyData } from "@/lib/types";
+import { absoluteUrl } from "@/lib/site";
 
 function TrendBadge({ direction }: { direction: string }) {
   const config: Record<string, { label: string; color: string }> = {
@@ -172,7 +173,7 @@ export default function ProReportPage() {
                 {reportId && (
                   <button
                     onClick={() => {
-                      navigator.clipboard.writeText(`https://jobsaiwillreplace.com/r/${reportId}`);
+                      navigator.clipboard.writeText(absoluteUrl(`/r/${reportId}`));
                       setLinkCopied(true);
                       setTimeout(() => setLinkCopied(false), 2500);
                     }}

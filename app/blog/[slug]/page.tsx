@@ -3,6 +3,9 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getPostBySlug, getAllSlugs } from "@/lib/blog";
+import { getJobsForPost, getRelatedPosts } from "@/lib/related";
+import { RelatedJobs, RelatedPosts, Byline } from "@/components/RelatedContent";
+import { absoluteUrl, authorJsonLd, publisherJsonLd, seoTitle, SITE_NAME } from "@/lib/site";
 
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -17,19 +20,20 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return {};
   return {
-    title: post.title,
+    title: seoTitle(post.seoTitle ?? post.title),
     description: post.description,
-    keywords: post.keywords,
     alternates: {
-      canonical: `https://jobsaiwillreplace.com/blog/${slug}`,
+      canonical: `/blog/${slug}`,
     },
     openGraph: {
       title: post.title,
       description: post.description,
       type: "article",
       publishedTime: post.date,
-      url: `https://jobsaiwillreplace.com/blog/${slug}`,
-      siteName: "Jobs AI Will Replace",
+      modifiedTime: post.updated ?? post.date,
+      url: `/blog/${slug}`,
+      siteName: SITE_NAME,
+      locale: "en_US",
       images: [
         {
           url: "/api/og",
@@ -57,28 +61,32 @@ export default async function BlogPostPage({
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  const updated = post.updated ?? post.date;
+  const relatedJobs = getJobsForPost(post);
+  const relatedPosts = getRelatedPosts(post);
+  const isAboutSafeCareers = post.category === "opportunity";
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog") },
+      { "@type": "ListItem", position: 3, name: post.title, item: absoluteUrl(`/blog/${slug}`) },
+    ],
+  };
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: {
-      "@type": "Organization",
-      name: "Jobs AI Will Replace",
-      url: "https://jobsaiwillreplace.com",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Jobs AI Will Replace",
-      url: "https://jobsaiwillreplace.com",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://jobsaiwillreplace.com/logo.png",
-      },
-    },
-    mainEntityOfPage: `https://jobsaiwillreplace.com/blog/${slug}`,
-    image: "https://jobsaiwillreplace.com/api/og",
+    dateModified: updated,
+    author: authorJsonLd(),
+    publisher: publisherJsonLd(),
+    mainEntityOfPage: absoluteUrl(`/blog/${slug}`),
+    image: absoluteUrl("/api/og"),
     keywords: post.keywords.join(", "),
   };
 
@@ -87,6 +95,10 @@ export default async function BlogPostPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <Header />
       <main className="flex-1 py-12">
@@ -117,13 +129,6 @@ export default async function BlogPostPage({
               <span className="text-brand-light-gray text-xs">
                 {post.readTime}
               </span>
-              <span className="text-brand-light-gray text-xs">
-                {new Date(post.date).toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </span>
             </div>
             <h1 className="text-3xl md:text-4xl font-bold text-brand-black tracking-tight leading-tight">
               {post.title}
@@ -131,6 +136,7 @@ export default async function BlogPostPage({
             <p className="text-brand-gray text-lg mt-4 leading-relaxed">
               {post.description}
             </p>
+            <Byline published={post.date} updated={updated} />
             <div className="section-divider mt-8" />
           </header>
 
@@ -150,10 +156,21 @@ export default async function BlogPostPage({
 
           <div className="section-divider mt-12 mb-10" />
 
+          <RelatedJobs jobs={relatedJobs} heading="Will AI replace these jobs? See the risk" />
+          <RelatedPosts posts={relatedPosts} heading="Keep reading" />
+
+          <p className="mb-10 text-sm text-brand-gray">
+            {isAboutSafeCareers ? "Looking for safer ground? Read our guide to " : "Also see our guide to "}
+            <Link href="/ai-proof-jobs" className="text-brand-red hover:underline">
+              AI-proof jobs AI can&apos;t replace
+            </Link>
+            .
+          </p>
+
           <div className="bg-brand-bg p-8 rounded-lg border border-brand-border text-center">
-            <h3 className="text-xl font-bold text-brand-black mb-3">
-              How safe is your job from AI?
-            </h3>
+            <h2 className="text-xl font-bold text-brand-black mb-3">
+              Will AI take your job? Find out free
+            </h2>
             <p className="text-brand-gray mb-6">
               Get your free AI risk score and find out exactly where you stand.
             </p>
