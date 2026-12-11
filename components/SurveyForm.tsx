@@ -862,7 +862,11 @@ export default function SurveyForm() {
               onKeyDown={(e) => e.key === "Enter" && canProceed() && next()}
             />
             <p className="mt-4 text-gray-400 text-sm">
-              We&apos;ll never spam you. Your email is only used to deliver your report.
+              We&apos;ll never spam you. Your email is only used to deliver your report. See our{" "}
+              <a href="/privacy" target="_blank" rel="noopener" className="underline hover:text-gray-600">
+                privacy policy
+              </a>
+              .
             </p>
           </div>
         )}

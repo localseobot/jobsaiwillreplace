@@ -6,31 +6,47 @@ export default function Footer() {
     <footer className="border-t border-brand-border py-10 mt-auto">
       <div className="max-w-5xl mx-auto px-4">
         <div className="mb-8 text-center">
-          <h3 className="text-sm font-semibold text-brand-black mb-1">
+          <p className="text-sm font-semibold text-brand-black mb-1">
             Stay ahead of the AI shift
-          </h3>
+          </p>
           <p className="text-xs text-brand-gray mb-4">
             Get weekly insights on AI job displacement — no spam.
           </p>
           <div className="flex justify-center">
             <NewsletterForm />
           </div>
+          <p className="text-[11px] text-brand-light-gray mt-3">
+            Unsubscribe anytime. See our{" "}
+            <Link href="/privacy" className="underline hover:text-brand-black">
+              privacy policy
+            </Link>
+            .
+          </p>
         </div>
 
         <div className="border-t border-brand-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-brand-light-gray text-xs">
             &copy; {new Date().getFullYear()} jobsaiwillreplace.com
           </p>
-          <nav className="flex items-center gap-6">
-            <Link href="/survey" className="text-xs text-brand-gray hover:text-brand-black transition-colors">
-              Assessment
-            </Link>
-            <Link href="/blog" className="text-xs text-brand-gray hover:text-brand-black transition-colors">
-              Blog
-            </Link>
-            <Link href="/faq" className="text-xs text-brand-gray hover:text-brand-black transition-colors">
-              FAQ
-            </Link>
+          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Footer">
+            {[
+              { href: "/survey", label: "Free Assessment" },
+              { href: "/jobs", label: "Jobs AI Will Replace" },
+              { href: "/ai-proof-jobs", label: "AI-Proof Jobs" },
+              { href: "/blog", label: "Blog" },
+              { href: "/faq", label: "FAQ" },
+              { href: "/about", label: "About" },
+              { href: "/privacy", label: "Privacy" },
+              { href: "/terms", label: "Terms" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-xs text-brand-gray hover:text-brand-black transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
             <a href="mailto:hello@jobsaiwillreplace.com" className="text-xs text-brand-gray hover:text-brand-black transition-colors">
               Contact
             </a>

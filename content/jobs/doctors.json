@@ -5,6 +5,8 @@
   "riskLevel": "low-moderate",
   "riskScore": 30,
   "timeline": "10+ years",
+  "datePublished": "2026-04-16",
+  "dateModified": "2026-04-16",
   "summary": "AI is proving remarkably capable at diagnostic imaging, drug discovery, and clinical decision support, often matching or exceeding specialist accuracy in narrow tasks. However, the holistic nature of patient care — physical examination, empathetic communication, complex treatment decisions, and surgical skill — keeps physicians firmly in control of medicine's future.",
   "whatAiCanDo": [
     "Analyze medical images (X-rays, MRIs, CT scans) with accuracy rivaling radiologists in specific conditions",

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PaidReport, SurveyData } from "@/lib/types";
+import { absoluteUrl, SITE_URL } from "@/lib/site";
 
 function getRiskLabel(score: number): string {
   if (score < 20) return "Very Low Risk";
@@ -37,8 +38,8 @@ export default function ShareCard({
   const [copiedLink, setCopiedLink] = useState(false);
 
   const siteUrl = reportId
-    ? `https://jobsaiwillreplace.com/r/${reportId}`
-    : "https://jobsaiwillreplace.com";
+    ? absoluteUrl(`/r/${reportId}`)
+    : SITE_URL;
   const riskLabel = getRiskLabel(report.riskScore);
   const positiveFrame = getPositiveFraming(report.riskScore);
   const topActions = getTopActions(report);

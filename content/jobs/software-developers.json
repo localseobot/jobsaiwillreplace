@@ -5,6 +5,8 @@
   "riskLevel": "moderate",
   "riskScore": 45,
   "timeline": "5-10 years",
+  "datePublished": "2026-04-16",
+  "dateModified": "2026-04-16",
   "summary": "AI code generation tools like GitHub Copilot and Claude are already writing boilerplate code, fixing bugs, and accelerating development workflows. However, software architecture, complex system design, understanding business requirements, and creative problem-solving remain firmly human domains, making developers who leverage AI dramatically more productive rather than obsolete.",
   "whatAiCanDo": [
     "Generate boilerplate code, unit tests, and standard CRUD operations from natural language prompts",

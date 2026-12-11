@@ -3,6 +3,9 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getJobBySlug, getAllJobSlugs } from "@/lib/jobs";
+import { getRelatedJobs, getPostsForJob } from "@/lib/related";
+import { RelatedJobs, RelatedPosts, Byline } from "@/components/RelatedContent";
+import { absoluteUrl, authorJsonLd, publisherJsonLd, seoTitle, SITE_NAME } from "@/lib/site";
 
 export async function generateStaticParams() {
   return getAllJobSlugs().map((slug) => ({ slug }));
@@ -17,18 +20,20 @@ export async function generateMetadata({
   const job = getJobBySlug(slug);
   if (!job) return {};
   return {
-    title: job.title,
+    title: seoTitle(job.title),
     description: job.description,
-    keywords: job.keywords,
     alternates: {
-      canonical: `https://jobsaiwillreplace.com/jobs/${slug}`,
+      canonical: `/jobs/${slug}`,
     },
     openGraph: {
-      title: `${job.title} — Jobs AI Will Replace`,
+      title: `${job.title} — ${SITE_NAME}`,
       description: job.description,
       type: "article",
-      url: `https://jobsaiwillreplace.com/jobs/${slug}`,
-      siteName: "Jobs AI Will Replace",
+      publishedTime: job.datePublished,
+      modifiedTime: job.dateModified,
+      url: `/jobs/${slug}`,
+      siteName: SITE_NAME,
+      locale: "en_US",
       images: [
         {
           url: "/api/og",
@@ -69,6 +74,19 @@ export default async function JobPage({
   const job = getJobBySlug(slug);
   if (!job) notFound();
 
+  const relatedJobs = getRelatedJobs(job);
+  const relatedPosts = getPostsForJob(job);
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Jobs AI will replace", item: absoluteUrl("/jobs") },
+      { "@type": "ListItem", position: 3, name: job.title, item: absoluteUrl(`/jobs/${slug}`) },
+    ],
+  };
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -105,22 +123,12 @@ export default async function JobPage({
     "@type": "Article",
     headline: job.title,
     description: job.description,
-    author: {
-      "@type": "Organization",
-      name: "Jobs AI Will Replace",
-      url: "https://jobsaiwillreplace.com",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Jobs AI Will Replace",
-      url: "https://jobsaiwillreplace.com",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://jobsaiwillreplace.com/logo.png",
-      },
-    },
-    mainEntityOfPage: `https://jobsaiwillreplace.com/jobs/${slug}`,
-    image: "https://jobsaiwillreplace.com/api/og",
+    datePublished: job.datePublished,
+    dateModified: job.dateModified,
+    author: authorJsonLd(),
+    publisher: publisherJsonLd(),
+    mainEntityOfPage: absoluteUrl(`/jobs/${slug}`),
+    image: absoluteUrl("/api/og"),
     keywords: job.keywords.join(", "),
   };
 
@@ -134,6 +142,10 @@ export default async function JobPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Header />
       <main className="flex-1 py-12">
         <article className="max-w-3xl mx-auto px-4">
@@ -142,7 +154,7 @@ export default async function JobPage({
               href="/jobs"
               className="text-brand-gray text-sm hover:text-brand-black transition-colors"
             >
-              &larr; Back to All Jobs
+              &larr; All jobs AI will replace
             </Link>
           </div>
 
@@ -170,6 +182,8 @@ export default async function JobPage({
                 Timeline: <strong className="text-brand-black">{job.timeline}</strong>
               </span>
             </div>
+
+            <Byline published={job.datePublished} updated={job.dateModified} />
 
             <p className="text-brand-gray text-lg mt-6 leading-relaxed">
               {job.summary}
@@ -229,10 +243,23 @@ export default async function JobPage({
 
           <div className="section-divider mt-12 mb-10" />
 
+          <RelatedJobs jobs={relatedJobs} heading="Will AI replace these related jobs?" />
+          <RelatedPosts posts={relatedPosts} heading="Further reading" />
+
+          <p className="mb-10 text-sm text-brand-gray">
+            {job.riskScore < 30
+              ? "This role is on our list of "
+              : "Thinking about a move? See our guide to "}
+            <Link href="/ai-proof-jobs" className="text-brand-red hover:underline">
+              AI-proof jobs: careers AI can&apos;t replace
+            </Link>
+            .
+          </p>
+
           <div className="bg-brand-bg p-8 rounded-lg border border-brand-border text-center">
-            <h3 className="text-xl font-bold text-brand-black mb-3">
-              Find out your personal AI risk score
-            </h3>
+            <h2 className="text-xl font-bold text-brand-black mb-3">
+              Will AI take your job? Get your personal risk score
+            </h2>
             <p className="text-brand-gray mb-6">
               Take our free 2-minute assessment and get a personalized breakdown
               of how AI will impact your specific role.

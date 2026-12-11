@@ -1,19 +1,21 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { OG_BASE } from "@/lib/site";
 
 export const metadata = {
-  title: "AI Job Replacement FAQ — Common Questions Answered",
+  title: { absolute: "AI Job Replacement FAQ: Common Questions Answered" },
   description:
     "Will AI take my job? Get authoritative answers to the most common questions about AI job displacement, at-risk careers, and how to future-proof your career.",
   alternates: {
-    canonical: "https://jobsaiwillreplace.com/faq",
+    canonical: "/faq",
   },
   openGraph: {
     title: "AI Job Replacement FAQ — Common Questions Answered",
     description:
       "Will AI take my job? Get authoritative answers about AI job displacement, at-risk careers, and career strategy.",
-    url: "https://jobsaiwillreplace.com/faq",
+    ...OG_BASE,
+    url: "/faq",
   },
 };
 

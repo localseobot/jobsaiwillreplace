@@ -5,6 +5,8 @@
   "riskLevel": "moderate",
   "riskScore": 50,
   "timeline": "7-15 years",
+  "datePublished": "2026-04-16",
+  "dateModified": "2026-04-16",
   "summary": "Autonomous trucking technology from companies like Waymo, Aurora, and TuSimple is advancing steadily on highway corridors, but regulatory barriers, last-mile complexity, and the sheer scale of the industry mean full driver displacement is decades away. Long-haul highway routes face the most near-term disruption, while local delivery and specialized hauling remain human-dependent.",
   "whatAiCanDo": [
     "Navigate long-haul highway routes autonomously under controlled conditions with improving reliability",

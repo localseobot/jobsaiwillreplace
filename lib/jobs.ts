@@ -8,6 +8,10 @@ export interface JobPage {
   riskLevel: "low" | "moderate" | "high" | "very-high";
   riskScore: number;
   timeline: string;
+  /** ISO date the page was first published, e.g. "2026-04-16". */
+  datePublished: string;
+  /** ISO date the page's content last meaningfully changed. */
+  dateModified: string;
   summary: string;
   whatAiCanDo: string[];
   whatAiCantDo: string[];
@@ -41,4 +45,9 @@ export function getAllJobSlugs(): string[] {
     .readdirSync(JOBS_DIR)
     .filter((f) => f.endsWith(".json"))
     .map((f) => f.replace(".json", ""));
+}
+
+/** "Will AI Replace Data Entry Clerks?" → "Data Entry Clerks" */
+export function jobName(job: Pick<JobPage, "title">): string {
+  return job.title.replace(/^Will AI Replace /i, "").replace(/\?$/, "");
 }
