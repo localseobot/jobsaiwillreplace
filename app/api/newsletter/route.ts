@@ -1,36 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
+import { getSupabase } from "@/lib/supabase";
 
-const SUBSCRIBERS_FILE = path.join(process.cwd(), "data", "subscribers.json");
-
-function ensureFile() {
-  const dir = path.dirname(SUBSCRIBERS_FILE);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  if (!fs.existsSync(SUBSCRIBERS_FILE)) fs.writeFileSync(SUBSCRIBERS_FILE, "[]");
-}
+// Postgres error code for a unique constraint violation.
+const UNIQUE_VIOLATION = "23505";
 
 export async function POST(req: NextRequest) {
   try {
-    const { email } = await req.json();
+    const body = await req.json();
+    const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Invalid email" }, { status: 400 });
     }
 
-    ensureFile();
-    const raw = fs.readFileSync(SUBSCRIBERS_FILE, "utf-8");
-    const subscribers: { email: string; date: string }[] = JSON.parse(raw);
+    const { error } = await getSupabase()
+      .from("newsletter_subscribers")
+      .insert({ email });
 
-    if (subscribers.some((s) => s.email.toLowerCase() === email.toLowerCase())) {
-      return NextResponse.json({ message: "Already subscribed" });
+    if (error) {
+      if (error.code === UNIQUE_VIOLATION) {
+        return NextResponse.json({ message: "Already subscribed" });
+      }
+      console.error("Newsletter insert error:", error);
+      return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
     }
 
-    subscribers.push({ email: email.toLowerCase(), date: new Date().toISOString() });
-    fs.writeFileSync(SUBSCRIBERS_FILE, JSON.stringify(subscribers, null, 2));
-
     return NextResponse.json({ message: "Subscribed" });
-  } catch {
+  } catch (error) {
+    console.error("Newsletter signup error:", error);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }
